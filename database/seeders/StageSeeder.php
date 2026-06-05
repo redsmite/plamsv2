@@ -4,13 +4,20 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema; // Added Schema facade import
 
 class StageSeeder extends Seeder
 {
     public function run(): void
     {
+        // 1. Disable foreign key constraints to allow truncating
+        Schema::disableForeignKeyConstraints();
+
         // Clear existing
         DB::table('stages')->truncate();
+
+        // 2. Re-enable foreign key constraints right after truncation
+        Schema::enableForeignKeyConstraints();
 
         $stages = [
             ['stage_number' => 1,  'stage_name' => 'Application Entry / Intake',          'application_type' => 'RFPA', 'working_days' => 1,  'isTimeStop' => 0],
@@ -45,15 +52,8 @@ class StageSeeder extends Seeder
             ['stage_number' => 30, 'stage_name' => 'Application Completed / Released',     'application_type' => 'RFPA', 'working_days' => 1,  'isTimeStop' => 0],
         ];
 
-        foreach ($stages as $stage) {
-            DB::table('stages')->insert([
-                'stage_name'       => $stage['stage_name'],
-                'application_type' => $stage['application_type'],
-                'working_days'     => $stage['working_days'],
-                'isTimeStop'       => $stage['isTimeStop'],
-                'stage_number'     => $stage['stage_number'],
-            ]);
-        }
+        // Mass-insert optimization (optional tip: insert all at once instead of loop)
+        DB::table('stages')->insert($stages);
 
         $this->command->info('Seeded ' . count($stages) . ' RFPA stages.');
     }

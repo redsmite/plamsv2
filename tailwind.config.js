@@ -1,3 +1,6 @@
+import forms from '@tailwindcss/forms';
+import typography from '@tailwindcss/typography';
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
@@ -45,9 +48,9 @@ export default {
                 sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             },
         },
-    },
+    }, // <-- Changed from ] to }
     plugins: [
-        require('@tailwindcss/forms'),
-        require('@tailwindcss/typography'),
+        forms,
+        typography,
     ],
 };
