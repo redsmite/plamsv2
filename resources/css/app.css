@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 220 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+    --primary: 221 83% 43%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.5rem;
+  }
+
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.deadline-green   { @apply text-green-700 bg-green-50 border-green-200; }
+.deadline-blue    { @apply text-blue-700 bg-blue-50 border-blue-200; }
+.deadline-yellow  { @apply text-yellow-700 bg-yellow-50 border-yellow-200; }
+.deadline-red     { @apply text-red-700 bg-red-50 border-red-200; }
+.deadline-overdue { @apply text-red-700 bg-red-50 border-red-300 animate-pulse; }
+
+.sidebar { background: #1a2744; color: #c8d6f0; }
+.sidebar-link { @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 text-blue-200/75; }
+.sidebar-link:hover { @apply bg-white/10 text-white; }
+.sidebar-link.active { @apply bg-blue-600 text-white font-medium; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
